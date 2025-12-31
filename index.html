@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ECG Health Monitoring Chatbot</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6f5;
+}
+
+.container {
+  display: flex;
+  height: 100vh;
+}
+
+/* LEFT PANEL */
+.left {
+  width: 40%;
+  background-color: #2e7d32;
+  color: white;
+  padding: 40px;
+  box-sizing: border-box;
+}
+
+.left h1 {
+  margin-top: 0;
+  font-size: 32px;
+}
+
+.left p {
+  font-size: 17px;
+  line-height: 1.5;
+  margin-bottom: 30px;
+}
+
+/* ECG IMAGE */
+.ecg-img {
+  width: 320px;
+  background: white;
+  padding: 10px;
+  border-radius: 12px;
+}
+
+/* RIGHT PANEL */
+.right {
+  width: 60%;
+  background: white;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Fix Dialogflow Messenger position */
+df-messenger {
+  position: static !important;
+  width: 100%;
+  height: 90vh;
+}
+</style>
+
+<!-- Dialogflow Messenger -->
+<script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- LEFT SIDE -->
+  <div class="left">
+    <h1>ECG Health Monitoring</h1>
+    <p>
+      This project uses a wearable ECG sensor to monitor heart activity.
+      The chatbot assists users by providing ECG-related insights
+      and emergency alerts.
+    </p>
+
+    <!-- ECG IMAGE (CAPITAL NAME USED) -->
+    <img src="ECG.png" alt="ECG Wearable Sensor" class="ecg-img">
+  </div>
+
+  <!-- RIGHT SIDE (CHATBOT) -->
+  <div class="right">
+    <df-messenger
+      intent="WELCOME"
+      chat-title="Health_Monitoring"
+      agent-id="0f566382-c8fa-4aaa-9254-7807a8afca50"
+      language-code="en">
+    </df-messenger>
+  </div>
+
+</div>
+
+</body>
+</html>
